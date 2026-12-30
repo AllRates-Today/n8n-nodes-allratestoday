@@ -49,7 +49,7 @@ export class AllRatesToday implements INodeType {
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description:
-			'Official central-bank exchange rates (keyless) and real-time market rates from AllRatesToday',
+			'Official central-bank exchange rates and real-time market rates from AllRatesToday',
 		defaults: {
 			name: 'AllRatesToday',
 		},
@@ -63,6 +63,17 @@ export class AllRatesToday implements INodeType {
 				displayOptions: {
 					show: {
 						resource: ['marketRate'],
+					},
+				},
+			},
+			{
+				// Optional: open central bank tables answer without it, tax and customs
+				// sources and some central banks need a (free) key.
+				name: 'allRatesTodayApi',
+				required: false,
+				displayOptions: {
+					show: {
+						resource: ['officialRate'],
 					},
 				},
 			},
@@ -88,7 +99,7 @@ export class AllRatesToday implements INodeType {
 					{
 						name: 'Official Rate',
 						value: 'officialRate',
-						description: 'Rates published by a central bank or tax authority (no API key needed)',
+						description: 'Rates from a central bank or tax authority (free API key needed for tax, customs and some central banks)',
 					},
 				],
 				default: 'officialRate',
@@ -454,6 +465,7 @@ function currencyCode(this: IExecuteFunctions, name: string, itemIndex: number):
 }
 
 /** Keyless request against /api/open/... */
+/** Official rates. Sends the credential when one is set, because some sources need a key. */
 async function openRequest(
 	this: IExecuteFunctions,
 	path: string,
@@ -466,7 +478,15 @@ async function openRequest(
 		headers: { Accept: 'application/json' },
 		json: true,
 	};
+	const hasCredential = Boolean(this.getNode().credentials?.allRatesTodayApi);
 	try {
+		if (hasCredential) {
+			return (await this.helpers.httpRequestWithAuthentication.call(
+				this,
+				'allRatesTodayApi',
+				options,
+			)) as IDataObject;
+		}
 		return (await this.helpers.httpRequest(options)) as IDataObject;
 	} catch (error) {
 		throw new NodeApiError(this.getNode(), error as never);

@@ -6,13 +6,13 @@
 [![Sources](https://img.shields.io/badge/official%20sources-125-0a7d3e.svg)](https://allratestoday.com/api/open/central-banks)
 
 An [n8n](https://n8n.io) community node for [AllRatesToday](https://allratestoday.com): the official exchange
-rates published by [141 central banks and 68 tax and customs authorities](https://allratestoday.com/central-bank-rates-api/institutions/) (no API key needed) and real-time mid-market rates
+rates published by [141 central banks and 68 tax and customs authorities](https://allratestoday.com/central-bank-rates-api/institutions/) and real-time mid-market rates
 with amount conversion (free API key).
 
 ## 🔑 Credentials
 
-Official rates need no credential. For **Market Rate** operations add an **AllRatesToday API** credential
-with your key from [allratestoday.com/register](https://allratestoday.com/register) (free, no card). The key is sent as `Authorization: Bearer <key>`; the credential test calls
+Add an **AllRatesToday API** credential for **Market Rate** operations, and for official rates from tax and customs
+authorities and some central banks (such as the RBI). Use your key from [allratestoday.com/register](https://allratestoday.com/register) (free, no card). The key is sent as `Authorization: Bearer <key>`; the credential test calls
 `/api/v1/rates?source=USD&target=EUR`.
 
 ## ⚡ Try it without a key
@@ -44,8 +44,8 @@ Markdown: `Exchange rates by [AllRatesToday](https://allratestoday.com)`. Full w
 
 ## 🚀 Features
 
-- **Official Rate → Get Pair** — one pair from any of [141 central banks and 68 tax and customs authorities](https://allratestoday.com/central-bank-rates-api/institutions/) (ECB, Fed, BoE, RBI, SARB, HMRC, Swiss BAZG, …). Keyless.
-- **Official Rate → Get Table** — the bank's whole latest table, one n8n item per published rate (or a single item). Keyless.
+- **Official Rate → Get Pair** — one pair from any of [141 central banks and 68 tax and customs authorities](https://allratestoday.com/central-bank-rates-api/institutions/) (ECB, Fed, BoE, RBI, SARB, HMRC, Swiss BAZG, …).
+- **Official Rate → Get Table** — the bank's whole latest table, one n8n item per published rate (or a single item).
 - **Market Rate → Get Rates** — real-time mid-market rates from a source currency to one, several or all 160+ currencies. API key.
 - **Market Rate → Convert** — convert an amount at the live rate; the response carries both amounts and the rate used. API key.
 - Bank list is loaded live from the API, so new sources appear without a package update.
