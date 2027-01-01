@@ -109,3 +109,5 @@ Any endpoint also accepts `?format=csv|xml|xlsx` if you call it from an HTTP Req
 
 [MIT](./LICENSE). Official rates served through the open endpoints are free to use with visible attribution
 linking to allratestoday.com.
+
+<sub>AllRatesToday is a trading name of ALLRATESTODAY LIMITED, registered in England and Wales, company number 17660007.</sub>
